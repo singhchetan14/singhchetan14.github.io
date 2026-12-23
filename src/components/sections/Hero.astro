@@ -4,18 +4,19 @@ import { site, meeting } from '../../data/site';
 // Doorways, one inside the next, opening onto light. All share one floor line.
 const doors = [
   { r: 330, h: 640, fill: '#1b375c' }, { r: 268, h: 548, fill: '#234a78' }, { r: 208, h: 458, fill: '#2f6399' },
-  { r: 152, h: 370, fill: '#7fa3c4' }, { r: 100, h: 284, fill: '#e6edf4' }, { r: 54, h: 200, fill: '#d5aa54' },
+  { r: 152, h: 370, fill: '#7fa3c4' }, { r: 114, h: 284, fill: '#d5aa54' }, { r: 100, h: 280, fill: '#ffffff' },
 ];
 ---
 <section id="top" class="on-dark flex min-h-[calc(100svh-4rem)] flex-col bg-primary text-white lg:min-h-[calc(100svh-5rem)]">
   <div class="flex flex-1 flex-col lg:grid lg:grid-cols-2">
     <div class="relative min-h-[17rem] flex-1 overflow-hidden lg:order-2 lg:min-h-0">
       {[
-        { cls: 'lg:hidden', k: 0.34, w: 330 },
+        { cls: 'lg:hidden', k: 0.72, w: 215 },
         { cls: 'hidden lg:block', k: 1, w: 330 },
       ].map(({ cls, k, w }) => (
-        <svg aria-hidden="true" data-art viewBox={`${-w} ${-(330 + 640 * k)} ${w * 2} ${330 + 640 * k}`} preserveAspectRatio="xMidYMax meet" class={`absolute inset-x-0 bottom-0 mx-auto h-[calc(100%-1rem)] w-full ${cls}`}>
+        <svg aria-hidden="true" data-art viewBox={w < 330 ? '-215 -446 430 446' : `${-w} ${-(330 + 640 * k)} ${w * 2} ${330 + 640 * k}`} preserveAspectRatio="xMidYMax meet" class={`absolute inset-x-0 bottom-0 mx-auto h-[calc(100%-1rem)] w-full overflow-visible ${cls}`}>
           {doors.map(({ r, h, fill }) => <path d={`M${-r} 0V${-h * k}A${r} ${r} 0 0 1 ${r} ${-h * k}V0Z`} fill={fill} />)}
+          <image href="/images/branding/club-logo.jpeg" x="-77" y="-246" width="154" height="232" />
         </svg>
       ))}
     </div>
