@@ -1,0 +1,21 @@
+---
+// A carved lattice window. Overlapping circles leave eye-shaped petals; the ones inside the arch are lit.
+interface Props { cols: number; rows: number; cx: number; top: number; r: number; class?: string; fit?: string }
+const { cols, rows, cx, top, r, class: cls = '', fit = 'xMidYMax slice' } = Astro.props;
+const s = 40;
+const lit = (x: number, y: number, k: number) => { const R = r * k; const dy = y - top; return dy >= 0 ? Math.abs(x - cx) <= R : Math.hypot(x - cx, dy) <= R; };
+const groups: Record<string, string[]> = { wall: [], glow: [], core: [] };
+const petal = (x: number, y: number, h: boolean) => {
+  const a = s * 0.46, b = s * 0.2;
+  return h ? `M${x - a} ${y}Q${x} ${y - b * 2} ${x + a} ${y}Q${x} ${y + b * 2} ${x - a} ${y}Z` : `M${x} ${y - a}Q${x - b * 2} ${y} ${x} ${y + a}Q${x + b * 2} ${y} ${x} ${y - a}Z`;
+};
+for (let j = 0; j <= rows; j++) for (let i = 0; i <= cols; i++) {
+  for (const [x, y, h] of [[i * s + s / 2, j * s, true], [i * s, j * s + s / 2, false]] as const) {
+    const key = lit(x / s, y / s, 0.56) ? 'core' : lit(x / s, y / s, 1) ? 'glow' : 'wall';
+    groups[key]!.push(petal(x, y, h));
+  }
+}
+---
+<svg aria-hidden="true" data-art viewBox={`0 0 ${cols * s} ${rows * s}`} preserveAspectRatio={fit} class={cls}>
+  <path d={groups.wall!.join('')} fill="#24466f" /><path d={groups.glow!.join('')} fill="#d5aa54" /><path d={groups.core!.join('')} fill="#ffffff" />
+</svg>

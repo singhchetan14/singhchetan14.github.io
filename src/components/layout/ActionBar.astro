@@ -7,7 +7,7 @@ const item = 'flex min-h-14 flex-1 items-center justify-center gap-2.5 text-base
 <div id="action-bar" class="on-dark invisible fixed inset-x-0 bottom-0 z-30 flex translate-y-full bg-deep pb-[env(safe-area-inset-bottom)] text-white transition-[translate,visibility] duration-300 md:hidden">
   <a href={`tel:${contact.countryCode}${contact.phones[0]}`} class={item}><Phone class="size-5" stroke-width="1.75" aria-hidden="true" />Call</a>
   {contact.whatsapp && <a href={`https://wa.me/${contact.whatsapp}`} class:list={[item, 'border-l border-white/20']}><MessageCircle class="size-5" stroke-width="1.75" aria-hidden="true" />WhatsApp</a>}
-  <a href={`mailto:${contact.email}`} class:list={[item, 'bg-accent text-primary']}><Mail class="size-5" stroke-width="1.75" aria-hidden="true" />Email</a>
+  <a href={`mailto:${contact.email}`} class:list={[item, 'bg-cranberry text-white']}><Mail class="size-5" stroke-width="1.75" aria-hidden="true" />Email</a>
 </div>
 <script>
   const bar = document.getElementById('action-bar')!;

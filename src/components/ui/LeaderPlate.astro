@@ -3,10 +3,10 @@ import type { Leader } from '../../data/leadership';
 interface Props { leader: Leader; tone?: number; large?: boolean }
 const { leader, tone = 0, large = false } = Astro.props;
 const initials = leader.name.replace(/^Rtr\.\s*/, '').split(/\s+/).map((w) => w[0]).filter((_, i, a) => i === 0 || i === a.length - 1).join('');
-const tones = ['bg-accent text-primary', 'bg-white/10 text-white', 'bg-white/10 text-white', 'bg-white/10 text-white'];
+const tones = ['bg-cranberry text-white', 'bg-white/10 text-white', 'bg-white/10 text-white', 'bg-white/10 text-white'];
 ---
 <div class:list={['arch relative aspect-[4/5] overflow-hidden', tones[tone % tones.length]]}>
   {leader.photo
     ? <img src={leader.photo} alt={`Portrait of ${leader.name}`} width="800" height="1000" loading="lazy" decoding="async" class="size-full object-cover" />
-    : <span aria-hidden="true" class:list={['absolute inset-x-0 bottom-[14%] text-center font-heading leading-none tracking-[-0.04em]', large ? 'text-[clamp(7rem,32vw,13rem)] lg:text-[clamp(8rem,13vw,12rem)]' : 'text-[6.5rem]']}>{initials}</span>}
+    : <span aria-hidden="true" class:list={['absolute inset-x-0 bottom-[8%] pl-[0.16em] text-left font-heading leading-none tracking-[-0.04em]', large ? 'text-[clamp(7rem,32vw,13rem)] lg:text-[clamp(8rem,13vw,12rem)]' : 'text-[6.5rem]']}>{initials}</span>}
 </div>

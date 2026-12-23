@@ -3,7 +3,7 @@ interface Props { href: string; variant?: 'gold' | 'outline' | 'navy' }
 const { href, variant = 'gold' } = Astro.props;
 const ext = /^https?:/.test(href);
 const styles = {
-  gold: 'bg-accent text-primary hover:bg-white',
+  gold: 'bg-cranberry text-white hover:bg-white hover:text-primary',
   outline: 'border border-white/45 text-white hover:border-white hover:bg-white hover:text-primary',
   navy: 'bg-primary text-white hover:bg-secondary',
 }[variant];
