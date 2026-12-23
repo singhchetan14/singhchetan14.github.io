@@ -3,17 +3,16 @@ import { Menu, X } from 'lucide-astro';
 import { nav, site, contact } from '../../data/site';
 import SocialLinks from '../ui/SocialLinks.astro';
 ---
-<header class="sticky top-0 z-40 bg-surface">
+<header class="on-dark sticky top-0 z-40 bg-primary text-white">
   <div class="wrap flex h-16 items-center justify-between lg:h-20">
     <a href="#top" class="flex min-h-11 items-center gap-3">
-      <img src="/images/branding/club-logo.jpeg" alt="" width="302" height="455" class="h-12 w-auto lg:h-15" />
-      <span class="font-heading text-[1.05rem] font-semibold leading-[1.1] text-primary lg:text-xl">Rotaract Club<br />of Bharatpur</span>
+      <span class="font-heading text-[1.15rem] leading-[1.1] text-white lg:text-[1.35rem]">Rotaract Club of Bharatpur</span>
     </a>
     <nav aria-label="Primary" class="hidden items-center gap-9 md:flex">
       {nav.map((n) => <a href={n.href} class="py-3 text-[0.95rem] font-medium decoration-accent decoration-2 underline-offset-8 hover:underline">{n.label}</a>)}
-      <a href="#contact" class="inline-flex min-h-11 items-center bg-primary px-5 text-[0.95rem] font-semibold text-white transition-colors hover:bg-secondary">Join us</a>
+      <a href="#contact" class="inline-flex min-h-11 items-center bg-accent px-5 text-[0.95rem] font-semibold text-primary transition-colors hover:bg-white">Join us</a>
     </nav>
-    <button id="menu-open" type="button" aria-haspopup="dialog" aria-label="Open menu" class="-mr-2.5 grid size-12 place-items-center text-primary md:hidden">
+    <button id="menu-open" type="button" aria-haspopup="dialog" aria-label="Open menu" class="-mr-2.5 grid size-12 place-items-center md:hidden">
       <Menu class="size-7" stroke-width="1.5" aria-hidden="true" />
     </button>
   </div>

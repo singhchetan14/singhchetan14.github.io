@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "@fontsource-variable/bodoni-moda/opsz.css";
+@import "@fontsource/marcellus";
 @import "@fontsource-variable/manrope";
 
 @theme {
@@ -12,14 +12,14 @@
   --color-ink: #202b38;
   --color-muted: #566272;
   --color-rule: #d3d9e1;
-  --font-heading: "Bodoni Moda Variable", "Bodoni 72", Didot, Georgia, serif;
+  --font-heading: "Marcellus", "Optima", Georgia, serif;
   --font-body: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; -webkit-text-size-adjust: 100%; }
   body { @apply bg-surface font-body text-ink antialiased; }
-  h1, h2, h3 { @apply font-heading font-medium text-primary; font-variation-settings: "opsz" 18; text-wrap: balance; }
+  h1, h2, h3 { @apply font-heading font-normal text-primary; text-wrap: balance; }
   p { text-wrap: pretty; }
   a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
   button { cursor: pointer; }
@@ -30,11 +30,12 @@
 @layer components {
   .wrap { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12; }
   .section { @apply py-20 sm:py-28 lg:py-36; }
-  .title { font-variation-settings: "opsz" 34; font-size: clamp(2.6rem, 1.7rem + 4vw, 5rem); line-height: 1; letter-spacing: -0.02em; }
-  .lead { @apply font-heading text-primary; font-variation-settings: "opsz" 11; font-size: clamp(1.45rem, 1.15rem + 1.3vw, 2.15rem); line-height: 1.32; }
+  .title { font-size: clamp(2.6rem, 1.7rem + 4vw, 5rem); line-height: 1.08; letter-spacing: -0.015em; }
+  .lead { @apply font-heading text-primary; font-size: clamp(1.45rem, 1.15rem + 1.3vw, 2.15rem); line-height: 1.32; }
   .link { @apply underline decoration-accent decoration-2 underline-offset-[6px] transition-colors hover:text-secondary; }
 
-  .motto { font-variation-settings: "opsz" 72; font-size: min(18.6vw, 21svh, 13.5rem); line-height: 0.9; letter-spacing: -0.035em; }
+  .motto { font-size: clamp(2.6rem, min(12.4vw, 8.4svh), 6.75rem); line-height: 1.02; letter-spacing: -0.02em; }
+  .arch { border-radius: 999px 999px 0 0; }
 
   .rail { scrollbar-width: none; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }
   .rail::-webkit-scrollbar { display: none; }
