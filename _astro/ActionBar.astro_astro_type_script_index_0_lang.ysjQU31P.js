@@ -1,0 +1,1 @@
+var e=document.getElementById(`action-bar`),t=new Set,n=new IntersectionObserver(n=>{n.forEach(e=>e.isIntersecting?t.add(e.target):t.delete(e.target));let r=t.size===0;e.classList.toggle(`invisible`,!r),e.classList.toggle(`translate-y-full`,!r)});document.querySelectorAll(`#top, #contact, footer`).forEach(e=>n.observe(e));
