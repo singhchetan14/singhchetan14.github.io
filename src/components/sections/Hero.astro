@@ -10,9 +10,14 @@ const doors = [
 <section id="top" class="on-dark flex min-h-[calc(100svh-4rem)] flex-col bg-primary text-white lg:min-h-[calc(100svh-5rem)]">
   <div class="flex flex-1 flex-col lg:grid lg:grid-cols-2">
     <div class="relative min-h-[17rem] flex-1 overflow-hidden lg:order-2 lg:min-h-0">
-      <svg aria-hidden="true" data-art viewBox="-330 -970 660 970" preserveAspectRatio="xMidYMax meet" class="absolute inset-x-0 bottom-0 mx-auto h-[calc(100%-1rem)] w-full overflow-visible" >
-        {doors.map(({ r, h, fill }) => <path d={`M${-r} 0V${-h}A${r} ${r} 0 0 1 ${r} ${-h}V0Z`} fill={fill} />)}
-      </svg>
+      {[
+        { cls: 'lg:hidden', k: 0.34, w: 330 },
+        { cls: 'hidden lg:block', k: 1, w: 330 },
+      ].map(({ cls, k, w }) => (
+        <svg aria-hidden="true" data-art viewBox={`${-w} ${-(330 + 640 * k)} ${w * 2} ${330 + 640 * k}`} preserveAspectRatio="xMidYMax meet" class={`absolute inset-x-0 bottom-0 mx-auto h-[calc(100%-1rem)] w-full ${cls}`}>
+          {doors.map(({ r, h, fill }) => <path d={`M${-r} 0V${-h * k}A${r} ${r} 0 0 1 ${r} ${-h * k}V0Z`} fill={fill} />)}
+        </svg>
+      ))}
     </div>
     <div class="flex flex-col justify-end border-t border-accent px-5 pt-7 pb-8 sm:px-8 lg:justify-center lg:border-t-0 lg:py-14 lg:pr-10 lg:pl-[max(3rem,calc((100vw-80rem)/2+3rem))]">
       <h1 class="motto text-white">{site.motto}</h1>

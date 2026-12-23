@@ -34,7 +34,7 @@
   .lead { @apply font-heading text-primary; font-size: clamp(1.45rem, 1.15rem + 1.3vw, 2.15rem); line-height: 1.32; }
   .link { @apply underline decoration-accent decoration-2 underline-offset-[6px] transition-colors hover:text-secondary; }
 
-  .motto { font-size: clamp(2.6rem, min(13vw, 8.4svh), 6.75rem); line-height: 1.02; letter-spacing: -0.02em; }
+  .motto { font-size: clamp(2.6rem, min(12.3vw, 8.4svh), 6.75rem); line-height: 1.02; letter-spacing: -0.02em; }
   .arch { border-radius: 999px 999px 0 0; }
 
   .rail { scrollbar-width: none; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }
