@@ -2,6 +2,8 @@ export const site = {
   name: 'Rotaract Club of Bharatpur',
   shortName: 'Rotaract Bharatpur',
   motto: 'Fellowship Through Service',
+  // Emblem inside the opening doorway. Set to false to show plain light instead.
+  heroEmblem: true as boolean,
   established: '25 November 2004',
   district: 'Rotaract District 3292',
   location: 'Bharatpur, Chitwan, Nepal',
