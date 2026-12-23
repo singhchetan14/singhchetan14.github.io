@@ -1,27 +1,25 @@
 ---
 import Button from '../ui/Button.astro';
 import { site, meeting } from '../../data/site';
-// Oval doorways, one inside the next: evening blue outside, sunrise inside. The club emblem sits in the innermost one.
-const fills = ['#1b375c', '#28507f', '#64466f', '#a5324e', '#d9633d', '#eb9a43', '#f5c866'];
+// Oval doorways, one inside the next: evening blues outside, warming to gold light inside. The club emblem sits in the innermost one.
+const fills = ['#1b375c', '#234a78', '#2f6399', '#7d97b0', '#e2ab72', '#f6cd7c'];
 const last = fills.length - 1;
 // Width and height of each door as a share of the whole. Phones get a wider innermost door so the emblem stays large.
 const sizes = [
-  { cls: 'lg:hidden', ratio: 0.86, w: [100, 91.5, 83, 74.5, 66, 58, 50], h: [100, 94, 88, 82, 76, 70.5, 65], emblem: 45 },
-  { cls: 'hidden lg:block', ratio: 0.7, w: [100, 89.5, 79, 69, 59, 49.5, 40.5], h: [100, 91, 82, 73.5, 65, 57, 49], emblem: 37 },
+  { cls: 'lg:hidden', ratio: 0.86, w: [100, 90, 80, 70, 60, 50.5], h: [100, 93, 86, 79, 72, 65.5], emblem: 45 },
+  { cls: 'hidden lg:block', ratio: 0.7, w: [100, 87.5, 75, 63, 51.5, 41], h: [100, 89.5, 79, 68.5, 58.5, 49], emblem: 37 },
 ];
 ---
-<section id="top" class="on-dark flex min-h-[calc(100svh-4.5rem)] flex-col overflow-hidden bg-primary text-white lg:min-h-[calc(100svh-6rem)]">
+<section id="top" class="on-dark flex min-h-[calc(100svh-4rem)] flex-col overflow-hidden bg-primary text-white lg:min-h-[calc(100svh-5rem)]">
   <div class="flex flex-1 flex-col lg:grid lg:grid-cols-2">
-    <div id="doors" class="lit relative min-h-[17.5rem] flex-1 lg:order-2 lg:min-h-0">
+    <div class="relative min-h-[17.5rem] flex-1 lg:order-2 lg:min-h-0">
       <div class="art">
       {sizes.map(({ cls, ratio, w, h, emblem }) => (
         <div aria-hidden="true" data-art class:list={['stage', cls]} style={`--ratio:${ratio}`}>
           {fills.map((fill, i) => (
-            <div class="door" style={`width:${w[i]}%;height:${h[i]}%;background:${fill};--in:${(last - i) * 80}ms;--out:${(last - i) * 220}ms`}>
-              <div class="ripple" style={`background:${i > 2 ? '#fff0c4' : '#a9c8ee'}`}></div>
-            </div>
+            <div class="door" style={`width:${w[i]}%;height:${h[i]}%;background:${fill};--in:${(last - i) * 80}ms`}></div>
           ))}
-          <div class="lights"><div class="glow"></div><div class="glare"></div></div>
+          <div class="lights"><div class="glow"></div></div>
           <div class="seat" style={`width:${emblem}%`}><div class="halo"></div><img src="/images/branding/club-logo-cutout.webp" alt="" width="600" height="888" fetchpriority="high" class="relative block h-auto w-full" /></div>
         </div>
       ))}
@@ -54,10 +52,8 @@ const sizes = [
   .halo { position: absolute; inset: -16% -14% 22%; background: radial-gradient(closest-side, rgb(255 253 240 / 0.95), rgb(255 246 208 / 0.6) 50%, transparent); }
   .seat { position: absolute; bottom: -0.4%; left: 50%; translate: -50% 0; }
   .lights { width: 100%; height: 100%; }
-  .ripple, .glow { position: absolute; inset: 0; }
-  .glow { inset: 12% -6% -34%; background: radial-gradient(closest-side, #fff0b8, rgb(255 196 92 / 0.55) 40%, rgb(240 110 70 / 0.22) 70%, transparent); }
-  .glare { position: absolute; top: -20%; left: 50%; width: 34%; height: 150%; margin-left: -17%; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.32), transparent); }
-  .ripple, .glare, .glow { opacity: 0; will-change: opacity, transform; }
+  .glow { position: absolute; inset: 8% -8% -38%; background: radial-gradient(closest-side, #fff3c9, rgb(255 206 120 / 0.6) 38%, rgb(240 170 100 / 0.24) 68%, transparent); }
+  .glow { opacity: 0; will-change: opacity, transform; }
   @media (prefers-reduced-motion: reduce) { .glow { opacity: 0.5; } }
   @media (prefers-reduced-motion: no-preference) {
     /* Doors open once, inside out. */
@@ -65,25 +61,12 @@ const sizes = [
     .seat { animation: open 0.8s ease-out 0.15s both; }
     /* The light inside breathes. */
     .glow { animation: breathe 6s ease-in-out 1.2s infinite both; }
-    /* Then light travels out door by door, and a glare crosses the arches. Each runs a few times and rests. */
-    .lit .ripple { animation: ripple 7s ease-in-out calc(1.4s + var(--out)) 4 both; }
-    .lit .glare { animation: glare 7s ease-in-out 4.2s 4 both; }
     /* Scrolling walks you towards the doorway. */
     @supports (animation-timeline: scroll()) {
       .stage { animation: walk linear both; animation-timeline: scroll(root); animation-range: 0 90svh; }
     }
   }
   @keyframes open { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes breathe { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.95; } }
-  @keyframes ripple { 0%, 26%, 100% { opacity: 0; } 11% { opacity: 0.34; } }
-  @keyframes glare { 0% { opacity: 1; transform: translateX(-340%) rotate(16deg); } 30%, 100% { opacity: 1; transform: translateX(340%) rotate(16deg); } }
+  @keyframes breathe { 0%, 100% { opacity: 0.4; transform: scale(0.94); } 50% { opacity: 1; transform: scale(1.06); } }
   @keyframes walk { from { transform: scale(1); } to { transform: scale(1.35); } }
 </style>
-<script>
-  // Tapping the doors, or coming back to them, sends the light through again.
-  const doors = document.getElementById('doors')!;
-  const relight = () => { doors.classList.remove('lit'); void doors.offsetWidth; doors.classList.add('lit'); };
-  doors.addEventListener('click', relight);
-  let away = false;
-  new IntersectionObserver(([e]) => { if (!e) return; if (!e.isIntersecting) away = true; else if (away) { away = false; relight(); } }).observe(doors);
-</script>
