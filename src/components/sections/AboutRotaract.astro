@@ -1,25 +1,24 @@
 ---
-import SectionHeading from '../ui/SectionHeading.astro';
-import { Lightbulb, Briefcase, HandHeart, Users } from 'lucide-astro';
 const pillars = [
-  { icon: Lightbulb, title: 'Leadership', text: 'Young people exchange ideas and grow as leaders.' },
-  { icon: Briefcase, title: 'Professional Growth', text: 'Skills and experience that shape future careers.' },
-  { icon: HandHeart, title: 'Community Service', text: 'Action that serves the communities around us.' },
-  { icon: Users, title: 'Fellowship', text: 'Friendship and collaboration across borders.' },
+  { title: 'Leadership', text: 'Exchange ideas and grow by taking responsibility.' },
+  { title: 'Professional growth', text: 'Build skills that carry into work and life.' },
+  { title: 'Community service', text: 'Act on what the people around us need.' },
+  { title: 'Fellowship', text: 'Make friends and work together across borders.' },
 ];
 ---
-<section id="about" aria-labelledby="about-rotaract" class="py-20 sm:py-24">
-  <div class="mx-auto max-w-6xl px-5">
-    <SectionHeading eyebrow="Global Network" id="about-rotaract" title="About Rotaract"
-      lead="Rotaract is a global network of young leaders who come together to exchange ideas, develop leadership and professional skills, and serve their communities." />
-    <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+<section aria-labelledby="about-rotaract" class="section bg-bg">
+  <div class="wrap ease-in-view grid gap-10 lg:grid-cols-12 lg:gap-8">
+    <div class="lg:col-span-6">
+      <h2 id="about-rotaract" class="title">What is Rotaract?</h2>
+      <p class="mt-7 max-w-[34rem] text-lg leading-relaxed text-muted">Rotaract is a global network of young leaders who come together to exchange ideas, develop leadership and professional skills, and serve their communities.</p>
+    </div>
+    <dl class="lg:col-span-5 lg:col-start-8">
       {pillars.map((p) => (
-        <li class="rounded-xl border border-primary/10 bg-surface p-6 shadow-sm">
-          <p.icon class="size-7 text-secondary" aria-hidden="true" />
-          <h3 class="mt-4 text-lg font-bold">{p.title}</h3>
-          <p class="mt-2 text-sm leading-relaxed text-muted">{p.text}</p>
-        </li>
+        <div class="border-t border-rule py-5 last:border-b">
+          <dt class="font-heading text-2xl text-primary">{p.title}</dt>
+          <dd class="mt-1 text-muted">{p.text}</dd>
+        </div>
       ))}
-    </ul>
+    </dl>
   </div>
 </section>

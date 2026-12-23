@@ -1,27 +1,53 @@
 @import "tailwindcss";
+@import "@fontsource-variable/bodoni-moda/opsz.css";
 @import "@fontsource-variable/manrope";
-@import "@fontsource-variable/inter";
 
 @theme {
   --color-primary: #142b4a;
+  --color-deep: #0e203a;
   --color-secondary: #245b91;
   --color-accent: #d5aa54;
   --color-bg: #f8f9fb;
   --color-surface: #ffffff;
   --color-ink: #202b38;
-  --color-muted: #697586;
-  --font-heading: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --radius-card: 0.75rem;
+  --color-muted: #566272;
+  --color-rule: #d3d9e1;
+  --font-heading: "Bodoni Moda Variable", "Bodoni 72", Didot, Georgia, serif;
+  --font-body: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-  body { @apply bg-bg font-body text-ink antialiased; }
-  h1, h2, h3, h4 { @apply font-heading text-primary; }
-  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-surface font-body text-ink antialiased; }
+  h1, h2, h3 { @apply font-heading font-medium text-primary; font-variation-settings: "opsz" 18; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-secondary); outline-offset: 3px; }
+  .on-dark :focus-visible { outline-color: var(--color-accent); }
 }
 
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12; }
+  .section { @apply py-20 sm:py-28 lg:py-36; }
+  .title { font-variation-settings: "opsz" 34; font-size: clamp(2.6rem, 1.7rem + 4vw, 5rem); line-height: 1; letter-spacing: -0.02em; }
+  .lead { @apply font-heading text-primary; font-variation-settings: "opsz" 11; font-size: clamp(1.45rem, 1.15rem + 1.3vw, 2.15rem); line-height: 1.32; }
+  .link { @apply underline decoration-accent decoration-2 underline-offset-[6px] transition-colors hover:text-secondary; }
+
+  .motto { font-variation-settings: "opsz" 72; font-size: min(18.6vw, 21svh, 13.5rem); line-height: 0.9; letter-spacing: -0.035em; }
+
+  .rail { scrollbar-width: none; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }
+  .rail::-webkit-scrollbar { display: none; }
+  .rail > * { scroll-snap-align: start; }
+}
+
+/* Sections ease in as they enter the screen. Opacity only, no script needed. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .ease-in-view { animation: ease-in-view linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  }
+  @keyframes ease-in-view { from { opacity: 0.15; } to { opacity: 1; } }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, ::before, ::after { animation: none !important; transition: none !important; }

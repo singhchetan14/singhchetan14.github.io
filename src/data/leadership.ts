@@ -1,7 +1,7 @@
 export interface Leader {
   name: string;
   position: string;
-  photo?: string; // path under /images/leadership/
+  photo?: string; // e.g. '/images/leadership/ashna-awasthi.jpg', portrait 4:5. Shows a monogram until set.
   bio?: string;
   social?: string;
   featured?: boolean;

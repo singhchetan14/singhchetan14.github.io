@@ -1,14 +1,14 @@
 ---
-interface Props { href: string; variant?: 'primary' | 'secondary' | 'ghost'; class?: string }
-const { href, variant = 'primary', class: cls = '' } = Astro.props;
+interface Props { href: string; variant?: 'gold' | 'outline' | 'navy' }
+const { href, variant = 'gold' } = Astro.props;
 const ext = /^https?:/.test(href);
 const styles = {
-  primary: 'bg-accent text-primary hover:bg-[#e2bb6b]',
-  secondary: 'border border-white/40 text-white hover:bg-white/10',
-  ghost: 'border border-primary/20 text-primary hover:bg-primary hover:text-white',
+  gold: 'bg-accent text-primary hover:bg-white',
+  outline: 'border border-white/45 text-white hover:border-white hover:bg-white hover:text-primary',
+  navy: 'bg-primary text-white hover:bg-secondary',
 }[variant];
 ---
 <a href={href} {...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-  class:list={['inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors', styles, cls]}>
+  class:list={['inline-flex min-h-13 items-center justify-center gap-2.5 px-4 text-[0.95rem] whitespace-nowrap sm:px-6 sm:text-base font-semibold transition-colors', styles]}>
   <slot />
 </a>

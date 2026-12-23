@@ -6,8 +6,6 @@ export const site = {
   district: 'Rotaract District 3292',
   location: 'Bharatpur, Chitwan, Nepal',
   rotaryYear: 'RY 2026–27',
-  // Set once domain is confirmed; sitemap/canonical depend on it.
-  url: undefined as string | undefined,
   description:
     'Rotaract Club of Bharatpur is a youth-led service organization in Bharatpur, Chitwan, Nepal, building leadership, fellowship and community impact.',
 } as const;
@@ -22,6 +20,7 @@ export const nav = [
 export const contact = {
   email: 'bharatpur@3292.org',
   phones: ['9865368567', '9845959676'],
+  countryCode: '+977',
   // Unverified: leave undefined until club confirms. Format: '977XXXXXXXXXX'
   whatsapp: undefined as string | undefined,
   socials: [
@@ -32,8 +31,12 @@ export const contact = {
 } as const;
 
 export const meeting = {
-  venue: 'Diyalo Foodland, Bharatpur',
+  venue: 'Diyalo Foodland',
+  city: 'Bharatpur',
   schedule: 'Every 2nd and 4th Saturday of the English calendar',
+  // Drives the "next meeting" date and calendar. Keep in step with schedule and time.
+  weeks: [2, 4],
+  start: '08:30',
   time: '8:30 AM',
   location: 'Bharatpur, Chitwan, Nepal',
   // Add only after venue is verified.

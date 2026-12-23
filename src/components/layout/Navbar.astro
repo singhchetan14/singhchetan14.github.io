@@ -1,37 +1,52 @@
 ---
 import { Menu, X } from 'lucide-astro';
-import { nav } from '../../data/site';
+import { nav, site, contact } from '../../data/site';
+import SocialLinks from '../ui/SocialLinks.astro';
 ---
-<header class="sticky top-0 z-50 border-b border-primary/10 bg-bg/95 backdrop-blur">
-  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
-    <a href="#top" class="flex items-center gap-3">
-      <img src="/logo.jpeg" alt="Rotaract Club of Bharatpur logo" width="36" height="36" class="size-9 rounded-md object-contain" />
-      <span class="font-heading text-sm font-bold leading-tight text-primary">Rotaract Club<br /><span class="font-medium text-muted">of Bharatpur</span></span>
+<header class="sticky top-0 z-40 bg-surface">
+  <div class="wrap flex h-16 items-center justify-between lg:h-20">
+    <a href="#top" class="flex min-h-11 items-center gap-3">
+      <img src="/images/branding/club-logo.jpeg" alt="" width="302" height="455" class="h-12 w-auto lg:h-15" />
+      <span class="font-heading text-[1.05rem] font-semibold leading-[1.1] text-primary lg:text-xl">Rotaract Club<br />of Bharatpur</span>
     </a>
-    <nav aria-label="Primary" class="hidden items-center gap-8 md:flex">
-      {nav.map((n) => <a href={n.href} class="text-sm font-medium text-ink hover:text-secondary">{n.label}</a>)}
-      <a href="#contact" class="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-secondary">Join Us</a>
+    <nav aria-label="Primary" class="hidden items-center gap-9 md:flex">
+      {nav.map((n) => <a href={n.href} class="py-3 text-[0.95rem] font-medium decoration-accent decoration-2 underline-offset-8 hover:underline">{n.label}</a>)}
+      <a href="#contact" class="inline-flex min-h-11 items-center bg-primary px-5 text-[0.95rem] font-semibold text-white transition-colors hover:bg-secondary">Join us</a>
     </nav>
-    <button id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle menu"
-      class="grid size-11 place-items-center rounded-lg md:hidden">
-      <Menu class="size-6" data-open /><X class="hidden size-6" data-close />
+    <button id="menu-open" type="button" aria-haspopup="dialog" aria-label="Open menu" class="-mr-2.5 grid size-12 place-items-center text-primary md:hidden">
+      <Menu class="size-7" stroke-width="1.5" aria-hidden="true" />
     </button>
   </div>
-  <nav id="mobile-nav" aria-label="Mobile" class="hidden border-t border-primary/10 bg-bg px-5 pb-4 md:hidden">
-    {nav.map((n) => <a href={n.href} class="block py-3 text-base font-medium">{n.label}</a>)}
-    <a href="#contact" class="mt-2 block rounded-lg bg-primary px-4 py-3 text-center font-semibold text-white">Join Us</a>
-  </nav>
 </header>
+
+<dialog id="menu" aria-label="Menu" class="on-dark menu m-0 h-dvh max-h-none w-screen max-w-none bg-primary text-white">
+  <div class="flex min-h-full flex-col px-5 pb-10">
+    <div class="flex h-16 shrink-0 items-center justify-between">
+      <span class="font-heading text-[1.05rem]">{site.shortName}</span>
+      <button id="menu-close" type="button" aria-label="Close menu" class="-mr-2.5 grid size-12 place-items-center"><X class="size-7" stroke-width="1.5" aria-hidden="true" /></button>
+    </div>
+    <nav aria-label="Mobile" class="my-auto py-6">
+      {nav.map((n) => <a href={n.href} class="block border-b border-white/15 py-4 font-heading text-[2.6rem] leading-tight">{n.label}</a>)}
+      <a href="#contact" class="mt-8 flex min-h-14 items-center justify-center bg-accent text-lg font-semibold text-primary">Join us</a>
+    </nav>
+    <div class="flex items-center justify-between gap-4">
+      <a href={`mailto:${contact.email}`} class="py-3 text-sm">{contact.email}</a>
+      <SocialLinks />
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .menu { opacity: 0; transition: opacity 0.22s ease, overlay 0.22s allow-discrete, display 0.22s allow-discrete; }
+  .menu[open] { opacity: 1; }
+  @starting-style { .menu[open] { opacity: 0; } }
+</style>
 <script>
-  const btn = document.getElementById('menu-btn')!;
-  const menu = document.getElementById('mobile-nav')!;
-  const toggle = (open: boolean) => {
-    menu.classList.toggle('hidden', !open);
-    btn.setAttribute('aria-expanded', String(open));
-    btn.querySelector('[data-open]')!.classList.toggle('hidden', open);
-    btn.querySelector('[data-close]')!.classList.toggle('hidden', !open);
-  };
-  btn.addEventListener('click', () => toggle(menu.classList.contains('hidden')));
-  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => toggle(false)));
-  document.addEventListener('keydown', (e) => e.key === 'Escape' && toggle(false));
+  const menu = document.getElementById('menu') as HTMLDialogElement;
+  const root = document.documentElement;
+  document.getElementById('menu-open')!.addEventListener('click', () => { menu.showModal(); root.style.overflow = 'hidden'; });
+  document.getElementById('menu-close')!.addEventListener('click', () => menu.close());
+  menu.addEventListener('close', () => { root.style.overflow = ''; });
+  menu.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', () => { root.style.overflow = ''; menu.close(); }));
+  matchMedia('(min-width: 48rem)').addEventListener('change', (e) => { if (e.matches && menu.open) menu.close(); });
 </script>

@@ -1,20 +1,43 @@
 ---
 import '../styles/global.css';
-import { site } from '../data/site';
+import bodoni from '@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-opsz-normal.woff2?url';
+import { site, contact } from '../data/site';
 interface Props { title?: string; description?: string }
-const { title = `${site.name} — ${site.motto}`, description = site.description } = Astro.props;
+const { title = `${site.name}: ${site.motto}`, description = site.description } = Astro.props;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const image = Astro.site ? new URL('/images/branding/share.png', Astro.site).href : undefined;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.name,
+  slogan: site.motto,
+  description: site.description,
+  foundingDate: '2004-11-25',
+  email: contact.email,
+  telephone: contact.phones.map((p) => `${contact.countryCode}${p}`),
+  address: { '@type': 'PostalAddress', addressLocality: 'Bharatpur', addressRegion: 'Chitwan', addressCountry: 'NP' },
+  sameAs: contact.socials.map((s) => s.href),
+  ...(canonical ? { url: canonical } : {}),
+};
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#142b4a" />
+    {canonical && <link rel="canonical" href={canonical} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {image && <><meta property="og:image" content={image} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta name="twitter:card" content="summary_large_image" /></>}
+    <link rel="preload" href={bodoni} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
   </head>
   <body>
     <slot />
