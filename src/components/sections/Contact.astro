@@ -1,22 +1,24 @@
 ---
 import { MessageCircle } from 'lucide-astro';
 import SocialLinks from '../ui/SocialLinks.astro';
+import Doors from '../ui/Doors.astro';
 import Button from '../ui/Button.astro';
 import { contact, site } from '../../data/site';
 const spaced = (p: string) => `${p.slice(0, 3)} ${p.slice(3, 6)} ${p.slice(6)}`;
 ---
-<section id="contact" aria-labelledby="contact-h" class="section on-dark bg-secondary text-white">
-  <div class="wrap">
-    <h2 id="contact-h" class="motto text-white">Let’s connect!</h2>
-    <p class="mt-8 max-w-[36rem] text-lg leading-relaxed text-white/95 lg:text-xl">We would love to hear from you, collaborate with you and welcome you to our Rotaract family.</p>
+<section id="contact" aria-labelledby="contact-h" class="section relative overflow-hidden on-dark bg-[#234a78] text-white">
+  <Doors colors={['#2a5486', '#326296', '#5f7f9f', '#e2ab72', '#f6cd7c']} class="-right-24 h-72 w-60 lg:right-[6%] lg:h-80 lg:w-60" />
+  <div class="wrap relative">
+    <h2 id="contact-h" data-reveal class="motto text-white">Let’s connect!</h2>
+    <p data-reveal style="--i:1" class="mt-8 max-w-[36rem] text-lg leading-relaxed text-white/95 lg:text-xl">We would love to hear from you, collaborate with you and welcome you to our Rotaract family.</p>
     <a href={`mailto:${contact.email}`} class="mt-12 inline-block border-b-2 border-accent pb-2 font-heading text-[clamp(1.75rem,8vw,4rem)] leading-tight transition-colors hover:text-white lg:mt-16">{contact.email}</a>
     {contact.whatsapp && <div class="mt-8"><Button href={`https://wa.me/${contact.whatsapp}`}><MessageCircle class="size-5" aria-hidden="true" />Message on WhatsApp</Button></div>}
-    <div class="mt-12 grid gap-9 sm:grid-cols-3 sm:items-start lg:mt-16">
+    <div data-reveal style="--i:2" class="mt-12 grid gap-9 sm:grid-cols-3 sm:items-start lg:mt-16">
       <ul class="font-heading text-2xl">
         {contact.phones.map((p) => <li><a class="inline-flex min-h-12 items-center transition-colors hover:underline" href={`tel:${contact.countryCode}${p}`} aria-label={`Call ${spaced(p)}`}>{spaced(p)}</a></li>)}
       </ul>
       <p class="text-lg text-white/95 sm:pt-2.5">{site.location}</p>
-      <SocialLinks class="sm:justify-end" />
+      <SocialLinks />
     </div>
   </div>
 </section>

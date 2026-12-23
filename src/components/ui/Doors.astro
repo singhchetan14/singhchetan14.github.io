@@ -1,0 +1,8 @@
+---
+// The doorway motif as a quiet background detail. Colours run from the outer door to the inner one.
+interface Props { colors: string[]; class?: string }
+const { colors, class: cls = '' } = Astro.props;
+---
+<div aria-hidden="true" data-art data-reveal="doors" class:list={['pointer-events-none absolute bottom-0', cls]}>
+  {colors.map((c, i) => <span class="absolute bottom-0 left-1/2 block" style={`--i:${colors.length - i};width:${100 - i * (72 / colors.length)}%;height:${100 - i * (62 / colors.length)}%;background:${c};border-radius:50% 50% 0 0 / 56% 56% 0 0`}></span>)}
+</div>

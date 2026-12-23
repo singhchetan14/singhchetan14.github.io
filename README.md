@@ -20,7 +20,7 @@ Node.js 22.23.4 or newer.
 | Meeting place, time or weeks | `meeting` in `src/data/site.ts` |
 | Areas of work, projects | `src/data/activities.ts` |
 
-**Add a portrait:** upload it to `public/images/leadership/`, then add `photo: '/images/leadership/file-name.jpg'` to that person in `leadership.ts`. Until then the site shows their initials.
+**Add a board photo:** upload it to `photos/`, named with the person's name only, such as `Sushant Regmi.jpg`. The site finds it by name. Details in `photos/README.md`.
 
 **WhatsApp:** set `whatsapp` to a confirmed number such as `'97798XXXXXXXX'`. The buttons then appear by themselves.
 

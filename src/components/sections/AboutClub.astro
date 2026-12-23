@@ -1,16 +1,17 @@
 ---
+import Doors from '../ui/Doors.astro';
 import { site } from '../../data/site';
 ---
-<section id="about" aria-labelledby="about-club" class="section">
-  <div class="wrap ease-in-view">
-    <h2 id="about-club" class="title max-w-[12ch] lg:max-w-[20ch]">Young people, serving Bharatpur since 2004</h2>
+<section id="about" aria-labelledby="about-club" class="section relative overflow-hidden bg-sky">
+  <Doors colors={['#d3e1ef', '#c0d4e8', '#e8d9bd', '#f3d294']} class="-right-24 h-64 w-56 lg:right-[7%] lg:h-56 lg:w-44" />
+  <div class="wrap relative">
+    <h2 id="about-club" data-reveal class="title max-w-[12ch] lg:max-w-[20ch]">Young people, serving Bharatpur since 2004</h2>
     <div class="mt-12 grid gap-12 lg:mt-20 lg:grid-cols-12 lg:gap-8">
-      <div class="lg:col-span-7">
+      <div data-reveal class="lg:col-span-7">
         <p class="lead">{site.name} is a youth-led service organization. We give young people a place to develop leadership, build meaningful connections and contribute to society.</p>
         <p class="mt-7 max-w-[38rem] text-lg leading-relaxed text-muted">We work towards positive change through community service, awareness campaigns, educational initiatives, health programs, professional development and projects we take on with others.</p>
       </div>
-      <div class="flex items-start gap-7 lg:col-span-4 lg:col-start-9">
-        <img src="/images/branding/club-logo.jpeg" alt="Club emblem: a seated Buddha holding the Rotaract wheel, established 2004" width="302" height="455" loading="lazy" class="w-28 shrink-0 sm:w-36" />
+      <div data-reveal class="rule pt-6 lg:col-span-4 lg:col-start-9">
         <dl class="grid gap-5 leading-snug">
           <div><dt class="text-sm text-muted">Established</dt><dd class="mt-0.5 font-semibold text-primary">{site.established}</dd></div>
           <div><dt class="text-sm text-muted">Affiliation</dt><dd class="mt-0.5 font-semibold text-primary">{site.district}</dd></div>

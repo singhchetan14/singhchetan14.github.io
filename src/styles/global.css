@@ -7,6 +7,8 @@
   --color-deep: #0e203a;
   --color-secondary: #245b91;
   --color-accent: #d5aa54;
+  --color-sky: #e4edf6;
+  --color-dawn: #fdf1d8;
   --color-bg: #f8f9fb;
   --color-surface: #ffffff;
   --color-ink: #202b38;
@@ -35,7 +37,7 @@
   .link { @apply underline decoration-accent decoration-2 underline-offset-[6px] transition-colors hover:text-secondary; }
 
   .motto { font-size: clamp(2.3rem, min(12.3vw, 7.6svh), 6.75rem); line-height: 1.02; letter-spacing: -0.02em; }
-  .arch { border-radius: 999px 999px 0 0; }
+  .arch { border-radius: 50% 50% 0 0 / 46% 46% 0 0; }
 
   /* Quick press feedback on touch screens. */
   a, button { transition-property: color, background-color, border-color, scale; }
@@ -46,13 +48,41 @@
   .rail > * { scroll-snap-align: start; }
 }
 
-/* Sections ease in as they enter the screen. Opacity only, no script needed. */
+/* The first screen leaves gently: each part fades as it nears the top, and the gold strip melts into the next section. */
+.melt { background: linear-gradient(var(--color-accent) 0 52%, #e6cf9f 76%, var(--color-sky)); padding-bottom: 2.75rem; }
+.melt::before { content: ""; position: absolute; inset: 0; background: var(--color-sky); opacity: var(--melt, 0); }
 @media (prefers-reduced-motion: no-preference) {
+  /* Written out in full on purpose: the CSS minifier breaks the short form when a timeline follows it. */
   @supports (animation-timeline: view()) {
-    .ease-in-view { animation: ease-in-view linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+    .leave { animation-name: leave; animation-timing-function: linear; animation-fill-mode: both; animation-duration: auto; animation-timeline: view(); animation-range: exit-crossing -13rem exit-crossing 30%; }
+    .melt::before { animation-name: melt; animation-timing-function: linear; animation-fill-mode: both; animation-duration: auto; animation-timeline: view(); animation-range: exit-crossing -24rem exit-crossing 0%; }
   }
-  @keyframes ease-in-view { from { opacity: 0.15; } to { opacity: 1; } }
+  @keyframes leave { to { opacity: 0; transform: translateY(-20px); } }
+  @keyframes melt { from { opacity: 0; } to { opacity: 1; } }
 }
+
+/* A gold line above an item. It draws itself in when the item appears. */
+.rule { position: relative; }
+.rule::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: var(--color-accent); transform-origin: 0 50%; }
+
+/* Reveals. `.motion` is set by script only when the visitor allows motion, so nothing is ever hidden without it. */
+[data-reveal="doors"] > * { translate: -50% 0; transform-origin: 50% 100%; }
+.motion [data-reveal] { opacity: 0; transform: translateY(40px); transition: opacity 0.9s ease calc(var(--i, 0) * 120ms), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i, 0) * 120ms); }
+.motion [data-reveal].rule::before { transform: scaleX(0); transition: transform 1.3s cubic-bezier(0.3, 0.7, 0.2, 1) calc(0.15s + var(--i, 0) * 120ms); }
+.motion [data-reveal].seen { opacity: 1; transform: none; }
+.motion [data-reveal].rule.seen::before { transform: none; }
+/* Doors rise from the floor, inside out. */
+.motion [data-reveal="doors"] { opacity: 1; transform: none; }
+.motion [data-reveal="doors"] > * { transform: scaleY(0); transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i, 0) * 110ms); }
+.motion [data-reveal="doors"].seen > * { transform: none; }
+/* Leader portraits rise inside their own door. */
+.motion [data-reveal="door"] { transform: none; }
+.motion [data-reveal="door"] .arch:first-child > * { transform: translateY(45%); opacity: 0; transition: transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) calc(0.12s + var(--i, 0) * 120ms), opacity 0.8s ease calc(0.12s + var(--i, 0) * 120ms); }
+.motion [data-reveal="door"].seen .arch:first-child > * { transform: none; opacity: 1; }
+/* The next meeting day pulses. */
+.motion .next-day { animation: next-day 2.6s ease-in-out infinite; }
+@keyframes next-day { 0%, 100% { box-shadow: 0 0 0 0 rgb(213 170 84 / 0.85); } 60% { box-shadow: 0 0 0 14px rgb(213 170 84 / 0); } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, ::before, ::after { animation: none !important; transition: none !important; }

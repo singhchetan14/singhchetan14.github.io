@@ -1,12 +1,18 @@
 ---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
 import type { Leader } from '../../data/leadership';
-interface Props { leader: Leader; tone?: number; large?: boolean }
-const { leader, tone = 0, large = false } = Astro.props;
-const initials = leader.name.replace(/^Rtr\.\s*/, '').split(/\s+/).map((w) => w[0]).filter((_, i, a) => i === 0 || i === a.length - 1).join('');
-const tones = ['bg-accent text-primary', 'bg-white/10 text-white', 'bg-white/10 text-white', 'bg-white/10 text-white'];
+interface Props { leader: Leader; large?: boolean }
+const { leader, large = false } = Astro.props;
+const name = leader.name.replace(/^Rtr\.?\s*/i, '');
+const initials = name.split(/\s+/).map((w) => w[0]).filter((_, i, a) => i === 0 || i === a.length - 1).join('');
+// photos/Sushant Regmi.jpg belongs to "Rtr. Sushant Regmi". Case, spaces and punctuation are ignored.
+const key = (s: string) => s.toLowerCase().replace(/^rtr\b/, '').replace(/[^a-z0-9]/g, '');
+const files = import.meta.glob<{ default: ImageMetadata }>('/photos/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', { eager: true });
+const photo = Object.entries(files).find(([path]) => key(path.split('/').pop()!.replace(/\.\w+$/, '')) === key(name))?.[1].default;
 ---
-<div class:list={['arch relative aspect-[4/5] overflow-hidden', tones[tone % tones.length]]}>
-  {leader.photo
-    ? <img src={leader.photo} alt={`Portrait of ${leader.name}`} width="800" height="1000" loading="lazy" decoding="async" class="size-full object-cover" />
-    : <><span aria-hidden="true" class:list={['arch absolute inset-x-[11%] top-[9%] bottom-0', tone === 0 ? 'bg-[#e3c17c]' : 'bg-white/8']}></span><span aria-hidden="true" class:list={['absolute inset-x-0 bottom-[14%] text-center font-heading leading-none tracking-[-0.04em]', large ? 'text-[clamp(7rem,32vw,13rem)] lg:text-[clamp(8rem,13vw,12rem)]' : 'text-[6.5rem]']}>{initials}</span></>}
+<div class:list={['arch relative aspect-[4/5] overflow-hidden', photo ? 'bg-accent' : 'bg-white/[0.07]']}>
+  {photo
+    ? <Image src={photo} alt={`Portrait of ${leader.name}`} width={large ? 640 : 400} height={large ? 800 : 500} fit="cover" position="top" format="webp" quality={82} loading="lazy" class="arch absolute inset-x-[2.5%] bottom-0 h-[98%] w-[95%] object-cover" />
+    : <span aria-hidden="true" class:list={['absolute inset-x-0 bottom-[24%] text-center font-heading leading-none text-white/75', large ? 'text-7xl' : 'text-5xl']}>{initials}</span>}
 </div>

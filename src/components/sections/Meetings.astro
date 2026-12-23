@@ -2,9 +2,9 @@
 import Button from '../ui/Button.astro';
 import { meeting } from '../../data/site';
 ---
-<section id="meetings" aria-labelledby="meet-h" class="section" data-weeks={meeting.weeks.join(',')} data-start={meeting.start} data-time={meeting.time}>
+<section id="meetings" aria-labelledby="meet-h" class="section bg-sky" data-weeks={meeting.weeks.join(',')} data-start={meeting.start} data-time={meeting.time}>
   <div class="wrap grid gap-12 lg:grid-cols-12 lg:gap-8">
-    <div class="lg:col-span-6">
+    <div data-reveal class="lg:col-span-6">
       <h2 id="meet-h" class="title">Meet with us</h2>
       <p class="lead mt-8">{meeting.schedule}, at {meeting.time}.</p>
       <p class="mt-6 text-lg leading-relaxed text-muted">{meeting.venue}<br />{meeting.location}</p>
@@ -14,7 +14,7 @@ import { meeting } from '../../data/site';
       </div>
     </div>
     <!-- Filled in by script so the month is always current. -->
-    <div id="calendar" hidden class="ease-in-view lg:col-span-5 lg:col-start-8"></div>
+    <div id="calendar" hidden data-reveal class="lg:col-span-5 lg:col-start-8"></div>
   </div>
 </section>
 <script>
@@ -35,7 +35,7 @@ import { meeting } from '../../data/site';
   const table = el('table', 'w-full table-fixed border-collapse text-center');
   table.append(el('caption', 'pb-6 text-left font-heading text-3xl text-primary', fmt({ month: 'long', year: 'numeric' })));
   const head = el('tr');
-  ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].forEach((d) => { const th = el('th', 'border-b border-rule pb-3 text-sm font-medium text-muted', d); th.setAttribute('scope', 'col'); head.append(th); });
+  ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].forEach((d) => { const th = el('th', 'border-b border-primary/20 pb-3 text-sm font-medium text-muted', d); th.setAttribute('scope', 'col'); head.append(th); });
   const thead = el('thead'); thead.append(head); table.append(thead);
   const body = el('tbody');
   const lead = new Date(Date.UTC(year, month, 1)).getUTCDay();
@@ -44,11 +44,11 @@ import { meeting } from '../../data/site';
     const row = el('tr');
     for (let i = 0; i < 7; i++) {
       const d = cell + i - lead + 1;
-      const td = el('td', 'border-b border-rule p-0');
+      const td = el('td', 'border-b border-primary/20 p-0');
       if (d >= 1 && d <= total) {
         const meets = meetings.includes(d);
         const next = d === day;
-        const n = el('span', `flex aspect-square items-center justify-center ${next ? 'bg-primary font-heading text-2xl text-white' : meets ? 'bg-accent font-heading text-2xl text-primary' : 'text-ink'}`, String(d));
+        const n = el('span', `flex aspect-square items-center justify-center ${next ? 'next-day bg-primary font-heading text-2xl text-white' : meets ? 'bg-accent font-heading text-2xl text-primary' : 'text-ink'}`, String(d));
         if (meets) n.append(el('span', 'sr-only', next ? ' (next meeting)' : ' (meeting)'));
         td.append(n);
       }

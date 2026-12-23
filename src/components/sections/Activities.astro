@@ -1,12 +1,12 @@
 ---
 import { areas, projects } from '../../data/activities';
 ---
-<section id="activities" aria-labelledby="activities-h" class="section">
-  <div class="wrap">
-    <h2 id="activities-h" class="title">What we do</h2>
+<section id="activities" aria-labelledby="activities-h" class="section relative overflow-hidden bg-dawn">
+  <div class="wrap relative">
+    <h2 id="activities-h" data-reveal class="title">What we do</h2>
     <ul class="mt-12 grid gap-x-8 gap-y-10 md:grid-cols-2 lg:mt-20 lg:gap-x-16 lg:gap-y-16">
-      {areas.map((a) => (
-        <li class="ease-in-view border-t border-accent pt-5">
+      {areas.map((a, i) => (
+        <li data-reveal style={`--i:${i % 2}`} class="rule pt-5">
           <h3 class="text-[2rem] leading-[1.12] lg:text-[2.75rem]">{a.title}</h3>
           <p class="mt-2.5 max-w-[30rem] text-lg leading-relaxed text-muted">{a.description}</p>
         </li>
