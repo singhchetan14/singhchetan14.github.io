@@ -54,7 +54,7 @@
 @media (prefers-reduced-motion: no-preference) {
   /* Written out in full on purpose: the CSS minifier breaks the short form when a timeline follows it. */
   @supports (animation-timeline: view()) {
-    .leave { animation-name: leave; animation-timing-function: linear; animation-fill-mode: both; animation-duration: auto; animation-timeline: view(); animation-range: exit-crossing -13rem exit-crossing 30%; }
+    .leave { animation-name: leave; animation-timing-function: linear; animation-fill-mode: both; animation-duration: auto; animation-timeline: view(); animation-range: exit-crossing -8rem exit-crossing 30%; }
     .melt::before { animation-name: melt; animation-timing-function: linear; animation-fill-mode: both; animation-duration: auto; animation-timeline: view(); animation-range: exit-crossing -24rem exit-crossing 0%; }
   }
   @keyframes leave { to { opacity: 0; transform: translateY(-20px); } }
@@ -80,8 +80,8 @@
 .motion [data-reveal="door"] .arch:first-child > * { transform: translateY(45%); opacity: 0; transition: transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) calc(0.12s + var(--i, 0) * 120ms), opacity 0.8s ease calc(0.12s + var(--i, 0) * 120ms); }
 .motion [data-reveal="door"].seen .arch:first-child > * { transform: none; opacity: 1; }
 /* The next meeting day pulses. */
-.motion .next-day { animation: next-day 2.6s ease-in-out infinite; }
-@keyframes next-day { 0%, 100% { box-shadow: 0 0 0 0 rgb(213 170 84 / 0.85); } 60% { box-shadow: 0 0 0 14px rgb(213 170 84 / 0); } }
+.motion .next-day { animation: next-day 7s ease-in-out infinite; }
+@keyframes next-day { 0%, 100% { box-shadow: 0 0 0 0 rgb(213 170 84 / 0.5); } 60% { box-shadow: 0 0 0 9px rgb(213 170 84 / 0); } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

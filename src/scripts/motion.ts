@@ -18,7 +18,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       requestAnimationFrame(() => {
         queued = false;
         const p = clamp(scrollY / (innerHeight * 0.9));
-        leaving.forEach((el) => { const r = el.getBoundingClientRect(); el.style.opacity = String(1 - clamp((208 - r.top) / (208 + r.height * 0.3))); });
+        leaving.forEach((el) => { const r = el.getBoundingClientRect(); el.style.opacity = String(1 - clamp((198 - r.top) / (198 + r.height * 0.3))); });
         if (strip) strip.style.setProperty('--melt', String(clamp((384 - strip.getBoundingClientRect().top) / 384)));
         stages.forEach((s) => { s.style.transform = `scale(${1 + p * 0.45})`; });
       });
