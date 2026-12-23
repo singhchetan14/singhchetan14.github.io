@@ -27,7 +27,7 @@ import { meeting } from '../../data/site';
   const day = date.getUTCDate();
   const fmt = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-GB', { ...o, timeZone: 'UTC' }).format(date);
 
-  const when = daysAway === 0 ? 'today' : daysAway === 1 ? 'tomorrow' : fmt({ weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '');
+  const when = daysAway === 0 ? 'today' : daysAway === 1 ? 'tomorrow' : fmt({ weekday: 'short', day: 'numeric', month: 'long' }).replace(',', '');
   document.querySelector('[data-next-meeting]')!.textContent = `Next meeting ${when}, ${section.dataset.time}`;
 
   const el = (tag: string, cls = '', text = '') => { const n = document.createElement(tag); n.className = cls; n.textContent = text; return n; };

@@ -1,0 +1,14 @@
+---
+// The club emblem in a niche cut to its own outline: head, shoulders, knees, base, with even space all round.
+interface Props { class?: string }
+const right = 'C178 -16 187 4 195 28C208 48 214 74 213 100C213 122 232 131 250 147C268 163 274 190 275 220C276 258 286 284 304 300C318 312 323 326 323 345V474';
+const left = 'H-23V345C-23 326 -18 312 -4 300C14 284 24 258 25 220C26 190 32 163 50 147C68 131 87 122 87 100C86 74 92 48 105 28C113 4 122 -16 150 -16Z';
+const shape = `M150 -16${right}${left}`;
+const id = `emblem-${Math.random().toString(36).slice(2, 8)}`;
+---
+<svg viewBox="-36 -30 372 518" aria-hidden="true" class={Astro.props.class}>
+  <path d={shape} fill="#fff" stroke="#d5aa54" stroke-width="14" stroke-linejoin="round" />
+  <clipPath id={id}><path d={shape} /></clipPath>
+  <path d={shape} fill="#fff" />
+  <g clip-path={`url(#${id})`}><image href="/images/branding/club-logo.jpeg" width="302" height="455" clip-path="inset(3px)" /></g>
+</svg>

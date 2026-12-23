@@ -1,14 +1,14 @@
-name: Deploy to GitHub Pages
+name: Build site
+# Every push to main is checked, built and stored on the `site` branch.
+# Cloudflare (https://rotaractbharatpur.pages.dev) serves whatever is there, so changes go live by themselves.
 on:
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 concurrency:
-  group: pages
+  group: site
   cancel-in-progress: true
 jobs:
   build:
@@ -21,16 +21,18 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
-
+        env:
+          # Change this when the club gets its own domain.
+          SITE_URL: https://rotaractbharatpur.pages.dev
+      - name: Store the built site
+        run: |
+          cd dist
+          git init -q -b site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Build of ${GITHUB_SHA::7}"
+          git rev-parse HEAD > version.txt
+          git add version.txt
+          git commit -qm "Point to the new build"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" site

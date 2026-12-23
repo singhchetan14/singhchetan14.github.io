@@ -23,15 +23,16 @@ const rest = leaders.filter((l) => !l.featured);
     )}
 
     <div class="mt-16 flex items-center justify-between md:hidden">
-      <p class="font-semibold">Board of Directors</p>
+      <p class="font-semibold">Board of Directors<span class="ml-3 font-normal text-white/75"><span id="board-now">1</span> of {rest.length}</span></p>
       <div class="flex gap-2">
         <button type="button" data-rail="-1" aria-label="Previous board members" class="grid size-12 place-items-center border border-white/40 disabled:opacity-30"><ArrowLeft class="size-5" aria-hidden="true" /></button>
         <button type="button" data-rail="1" aria-label="Next board members" class="grid size-12 place-items-center border border-white/40 disabled:opacity-30"><ArrowRight class="size-5" aria-hidden="true" /></button>
       </div>
     </div>
+    <div aria-hidden="true" class="mt-5 flex gap-1 md:hidden">{rest.map(() => <span data-step class="h-[3px] flex-1 bg-white/25 transition-colors duration-300"></span>)}</div>
     <ul id="board" tabindex="0" aria-label="Board of Directors" class="rail -mx-5 mt-5 flex gap-4 overflow-x-auto scroll-px-5 px-5 sm:-mx-8 sm:scroll-px-8 sm:px-8 md:mx-0 md:mt-20 md:grid md:grid-cols-3 md:gap-x-6 md:gap-y-12 md:overflow-visible md:px-0 lg:grid-cols-4 lg:gap-x-8">
       {rest.map((l) => (
-        <li class="w-[68vw] max-w-72 shrink-0 md:w-auto md:max-w-none">
+        <li class="w-[76vw] max-w-80 shrink-0 md:w-auto md:max-w-none">
           <LeaderPlate leader={l} tone={1} />
           <h3 class="mt-4 text-white text-2xl leading-tight">{l.name}</h3>
           <p class="mt-1 text-white/80">{l.position}</p>
@@ -46,7 +47,14 @@ const rest = leaders.filter((l) => !l.featured);
   const rail = document.getElementById('board')!;
   const prev = document.querySelector<HTMLButtonElement>('[data-rail="-1"]')!;
   const next = document.querySelector<HTMLButtonElement>('[data-rail="1"]')!;
+  const steps = document.querySelectorAll('[data-step]');
+  const now = document.getElementById('board-now')!;
   const update = () => {
+    const width = (rail.firstElementChild as HTMLElement).offsetWidth + 16;
+    const atEnd = rail.scrollLeft > rail.scrollWidth - rail.clientWidth - 8;
+    const current = atEnd ? steps.length - 1 : Math.round(rail.scrollLeft / width);
+    steps.forEach((s, i) => { s.classList.toggle('bg-accent', i <= current); s.classList.toggle('bg-white/25', i > current); });
+    now.textContent = String(current + 1);
     prev.disabled = rail.scrollLeft < 8;
     next.disabled = rail.scrollLeft > rail.scrollWidth - rail.clientWidth - 8;
   };
@@ -57,4 +65,13 @@ const rest = leaders.filter((l) => !l.featured);
   rail.addEventListener('scroll', update, { passive: true });
   addEventListener('resize', update);
   update();
+  // One small nudge the first time the cards appear, to show that they swipe.
+  if (matchMedia('(max-width: 47.99rem) and (prefers-reduced-motion: no-preference)').matches) {
+    const hint = new IntersectionObserver(([e]) => {
+      if (!e?.isIntersecting) return;
+      hint.disconnect();
+      if (rail.scrollLeft === 0) [...rail.children].forEach((c) => c.animate([{ transform: 'none' }, { transform: 'translateX(-44px)', offset: 0.45 }, { transform: 'none' }], { duration: 900, delay: 350, easing: 'ease-in-out' }));
+    }, { threshold: 0.6 });
+    hint.observe(rail);
+  }
 </script>

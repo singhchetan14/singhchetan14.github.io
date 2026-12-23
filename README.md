@@ -28,6 +28,14 @@ The next meeting date and the calendar are worked out automatically from `meetin
 
 ## Deploy
 
-Cloudflare Pages: build command `npm run build`, output directory `dist`. Set the environment variable `SITE_URL` once the domain is confirmed; canonical and social-sharing tags depend on it.
+Live at https://rotaractbharatpur.pages.dev (Cloudflare Pages project `rotaractbharatpur`).
 
-Pushing to `main` also runs the GitHub Pages workflow in `.github/workflows/deploy.yml`.
+Push or merge to `main` and the site updates by itself within a few minutes: GitHub Actions checks and builds it, stores the result on the `site` branch, and Cloudflare serves that branch through `cloudflare/_worker.js`. A failed check leaves the live site as it was.
+
+The security headers live in `cloudflare/_worker.js`. `public/_headers` holds the same ones for hosting the `dist` folder directly on Cloudflare Pages. Keep both in step.
+
+**Own domain:** add it under Custom domains in the Cloudflare Pages project, then change `SITE_URL` in `.github/workflows/deploy.yml`.
+
+## Branches
+
+`main` is what is live. Design options are kept on their own branches (`redesign`, `redesign-b` to `redesign-i`); `redesign-h` is the one that went live.

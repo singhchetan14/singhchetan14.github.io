@@ -6,32 +6,81 @@ const doors = [
   { r: 330, h: 640, fill: '#1b375c' }, { r: 268, h: 548, fill: '#234a78' }, { r: 208, h: 458, fill: '#2f6399' },
   { r: 152, h: 370, fill: '#7fa3c4' }, { r: 100, h: 284, fill: '#e6edf4' }, { r: 54, h: 200, fill: '#d5aa54' },
 ];
+const last = doors.length - 1;
+// `k` shortens the doors. Phones get shorter ones so the headline, buttons and next meeting stay on the first screen.
+const sizes = [{ k: 0.06, cls: '[@media(min-height:740px)]:hidden lg:hidden' }, { k: 0.3, cls: 'hidden [@media(min-height:740px)]:block lg:hidden!' }, { k: 1, cls: 'hidden lg:block' }];
+const box = (r: number, h: number, k: number) => `width:${((2 * r) / 660) * 100}%;height:${((r + h * k) / (330 + 640 * k)) * 100}%`;
 ---
-<section id="top" class="on-dark flex min-h-[calc(100svh-4rem)] flex-col bg-primary text-white lg:min-h-[calc(100svh-5rem)]">
+<section id="top" class="on-dark flex min-h-[calc(100svh-4.5rem)] flex-col overflow-hidden bg-primary text-white lg:min-h-[calc(100svh-6rem)]">
   <div class="flex flex-1 flex-col lg:grid lg:grid-cols-2">
-    <div class="relative min-h-[17rem] flex-1 overflow-hidden lg:order-2 lg:min-h-0">
-      {[
-        { cls: 'lg:hidden', k: 0.34, w: 330 },
-        { cls: 'hidden lg:block', k: 1, w: 330 },
-      ].map(({ cls, k, w }) => (
-        <svg aria-hidden="true" data-art viewBox={`${-w} ${-(330 + 640 * k)} ${w * 2} ${330 + 640 * k}`} preserveAspectRatio="xMidYMax meet" class={`absolute inset-x-0 bottom-0 mx-auto h-[calc(100%-1rem)] w-full ${cls}`}>
-          {doors.map(({ r, h, fill }) => <path d={`M${-r} 0V${-h * k}A${r} ${r} 0 0 1 ${r} ${-h * k}V0Z`} fill={fill} />)}
-        </svg>
+    <div id="doors" class="lit relative min-h-[9rem] flex-1 lg:order-2 lg:min-h-0">
+      <div class="art">
+      {sizes.map(({ k, cls }) => (
+        <div aria-hidden="true" data-art class:list={['stage', cls]} style={`--ratio:${660 / (330 + 640 * k)}`}>
+          {doors.map(({ r, h, fill }, i) => (
+            <div class="door" style={`${box(r, h, k)};background:${fill};--in:${(last - i) * 90}ms;--out:${(last - i) * 260}ms`}>
+              <div class="ripple" style={`background:${i > 2 ? '#fff1cc' : '#9cc6ee'}`}></div>
+            </div>
+          ))}
+          <div class="lights"><div class="glow"></div><div class="glare"></div></div>
+          <div class="door" style={`${box(54, 200, k)};background:#e2b75f;--in:0ms`}></div>
+        </div>
       ))}
+      </div>
     </div>
-    <div class="flex flex-col justify-end border-t border-accent px-5 pt-7 pb-8 sm:px-8 lg:justify-center lg:border-t-0 lg:py-14 lg:pr-10 lg:pl-[max(3rem,calc((100vw-80rem)/2+3rem))]">
+    <div class="relative flex flex-col justify-end border-t border-accent bg-primary px-5 pt-6 pb-7 sm:px-8 lg:justify-center lg:border-t-0 lg:py-14 lg:pr-10 lg:pl-[max(3rem,calc((100vw-80rem)/2+3rem))]">
       <h1 class="motto text-white">{site.motto}</h1>
-      <p class="mt-5 max-w-[30rem] text-lg leading-relaxed text-white/85 lg:mt-8 lg:text-xl">A community of young leaders committed to service, leadership, fellowship and positive change.</p>
-      <div class="mt-7 grid grid-cols-1 gap-3 min-[350px]:grid-cols-2 sm:flex lg:mt-10">
+      <p class="mt-4 max-w-[30rem] text-[1.0625rem] leading-relaxed text-white/85 lg:mt-8 lg:text-xl">A community of young leaders committed to service, leadership, fellowship and positive change.</p>
+      <div class="mt-6 grid grid-cols-1 gap-3 min-[350px]:grid-cols-2 sm:flex lg:mt-10">
         <Button href="#contact">Connect with us</Button>
         <Button href="#about" variant="outline">Discover our club</Button>
       </div>
     </div>
   </div>
-  <a href="#meetings" class="bg-accent text-primary transition-colors hover:bg-white">
-    <span class="wrap flex min-h-16 flex-wrap items-center justify-between gap-x-6 py-3">
-      <span data-next-meeting class="font-semibold">We meet every 2nd and 4th Saturday, {meeting.time}</span>
-      <span class="text-[0.95rem]">{meeting.venue}, {meeting.city}</span>
+  <a href="#meetings" class="relative bg-accent text-primary transition-colors hover:bg-white active:bg-white">
+    <span class="wrap flex min-h-16 items-center justify-between gap-x-6 py-2.5">
+      <span class="lg:flex lg:flex-1 lg:justify-between">
+        <span data-next-meeting class="block text-[0.95rem] font-semibold min-[390px]:text-base">We meet every 2nd and 4th Saturday, {meeting.time}</span>
+        <span class="block text-[0.95rem]">{meeting.venue}, {meeting.city}</span>
+      </span>
     </span>
   </a>
 </section>
+<style>
+  .art { position: absolute; inset: 0; container-type: size; }
+  /* Every moving part is its own layer and only changes opacity or transform, so phones animate it on the GPU. */
+  .stage { position: absolute; bottom: 0; left: 50%; width: min(100cqw, (100cqh - 0.5rem) * var(--ratio)); aspect-ratio: var(--ratio); translate: -50% 0; transform-origin: 50% 100%; }
+  .door, .lights { position: absolute; bottom: 0; left: 50%; translate: -50% 0; overflow: hidden; border-radius: 9999px 9999px 0 0; }
+  .lights { width: 100%; height: 100%; }
+  .ripple, .glow { position: absolute; inset: 0; }
+  .glow { inset: 25% 6% -30%; background: radial-gradient(closest-side, #ffe2a0, rgb(240 197 108 / 0.5) 42%, transparent); }
+  .glare { position: absolute; top: -20%; left: 50%; width: 34%; height: 150%; margin-left: -17%; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.32), transparent); }
+  .ripple, .glare, .glow { opacity: 0; will-change: opacity, transform; }
+  @media (prefers-reduced-motion: reduce) { .glow { opacity: 0.5; } }
+  @media (prefers-reduced-motion: no-preference) {
+    /* Doors open once, inside out. */
+    .door { animation: open 0.8s ease-out var(--in) both; }
+    /* The light inside breathes. */
+    .glow { animation: breathe 6s ease-in-out 1.2s infinite both; }
+    /* Then light travels out door by door, and a glare crosses the arches. Each runs a few times and rests. */
+    .lit .ripple { animation: ripple 7s ease-in-out calc(1.4s + var(--out)) 4 both; }
+    .lit .glare { animation: glare 7s ease-in-out 4.2s 4 both; }
+    /* Scrolling walks you towards the doorway. */
+    @supports (animation-timeline: scroll()) {
+      .stage { animation: walk linear both; animation-timeline: scroll(root); animation-range: 0 90svh; }
+    }
+  }
+  @keyframes open { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes breathe { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.95; } }
+  @keyframes ripple { 0%, 26%, 100% { opacity: 0; } 11% { opacity: 0.34; } }
+  @keyframes glare { 0% { opacity: 1; transform: translateX(-340%) rotate(16deg); } 30%, 100% { opacity: 1; transform: translateX(340%) rotate(16deg); } }
+  @keyframes walk { from { transform: scale(1); } to { transform: scale(1.35); } }
+</style>
+<script>
+  // Tapping the doors, or coming back to them, sends the light through again.
+  const doors = document.getElementById('doors')!;
+  const relight = () => { doors.classList.remove('lit'); void doors.offsetWidth; doors.classList.add('lit'); };
+  doors.addEventListener('click', relight);
+  let away = false;
+  new IntersectionObserver(([e]) => { if (!e) return; if (!e.isIntersecting) away = true; else if (away) { away = false; relight(); } }).observe(doors);
+</script>
