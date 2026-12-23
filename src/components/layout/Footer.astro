@@ -1,7 +1,9 @@
 ---
 import { site, nav } from '../../data/site';
+import Frieze from '../ui/Frieze.astro';
 ---
 <footer class="on-dark bg-deep text-white/75">
+  <div class="bg-primary pt-8"><Frieze class="h-[240px] w-full" /></div>
   <div class="wrap flex flex-col gap-8 py-12 md:flex-row md:items-end md:justify-between">
     <div>
       <p class="font-heading text-2xl text-white">{site.name}</p>

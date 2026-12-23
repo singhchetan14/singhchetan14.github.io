@@ -1,0 +1,49 @@
+---
+// People hand in hand, elephants and peacocks: an original drawing after the relief painting on Tharu houses.
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+const W = 560;
+const id = `frieze-${Math.random().toString(36).slice(2, 8)}`;
+const dancers = [250, 310, 370, 430];
+const dots = Array.from({ length: 28 }, (_, i) => 10 + i * 20);
+const feathers = Array.from({ length: 9 }, (_, i) => (-172 + i * 20.5) * Math.PI / 180);
+---
+<svg aria-hidden="true" data-art class={cls} width="100%" height="100%" preserveAspectRatio="xMinYMax slice">
+  <defs>
+    <pattern id={id} width={W} height="240" patternUnits="userSpaceOnUse">
+      <g fill="#fff">
+        <!-- elephant -->
+        <path d="M52 214V128a58 58 0 0 1 58-58h30a62 62 0 0 1 62 62v82h-30v-34a14 14 0 0 0-14-14h-62a14 14 0 0 0-14 14v34Z" />
+        <circle cx="62" cy="104" r="40" />
+        <path d="M34 108c-14 22-14 52-8 72 4 14-2 22-14 20" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" />
+        <path d="M200 118c14 10 14 34 10 54" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" />
+      </g>
+      <g fill="none" stroke="#d5aa54" stroke-width="5">
+        <path d="M112 72v52a18 18 0 0 0 18 18h12a18 18 0 0 0 18-18V74" />
+      </g>
+      <g fill="#d5aa54"><circle cx="124" cy="96" r="4.500" /><circle cx="148" cy="96" r="4.500" /><circle cx="136" cy="116" r="4.500" /></g>
+      <circle cx="80" cy="108" r="22" fill="#142b4a" /><circle cx="80" cy="108" r="15" fill="#d5aa54" /><circle cx="42" cy="94" r="4" fill="#142b4a" />
+      <path d="M36 130l-16 10" stroke="#d5aa54" stroke-width="7" stroke-linecap="round" />
+      <!-- people hand in hand -->
+      {dancers.map((x, i) => (
+        <g>
+          <path d={`M${x - 30} 150L${x} 122L${x + 30} 150`} fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" />
+          <circle cx={x} cy="92" r="14" fill="#fff" />
+          <path d={`M${x - 14} 112h28l-9 44h-10Z`} fill="#fff" />
+          <path d={i % 2 ? `M${x - 9} 150h18l15 46h-48Z` : `M${x - 9} 152h18l4 44h-26Z`} fill="#d5aa54" />
+          <path d={`M${x - 7} 194v20M${x + 7} 194v20`} stroke="#fff" stroke-width="6" />
+        </g>
+      ))}
+      <circle cx="220" cy="150" r="5" fill="#d5aa54" /><circle cx="460" cy="150" r="5" fill="#d5aa54" />
+      <!-- peacock -->
+      <g>
+        {feathers.map((a) => <path d={`M512 158L${512 + Math.cos(a) * 54} ${158 + Math.sin(a) * 74}`} stroke="#fff" stroke-width="4" />)}
+        {feathers.map((a) => <circle cx={512 + Math.cos(a) * 42} cy={158 + Math.sin(a) * 80} r="8.500" fill="#d5aa54" />)}
+        <path d="M490 172a22 26 0 0 0 44 0c0-16-10-20-14-36a8 8 0 0 0-16 0c-4 16-14 20-14 36Z" fill="#fff" />
+        <circle cx="512" cy="132" r="3" fill="#142b4a" /><path d="M505 196v18M519 196v18" stroke="#fff" stroke-width="5" />
+      </g>
+      {dots.map((x) => <circle cx={x} cy="228" r="4" fill="#d5aa54" />)}
+    </pattern>
+  </defs>
+  <rect width="100%" height="240" fill={`url(#${id})`} />
+</svg>

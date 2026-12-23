@@ -1,10 +1,11 @@
 ---
-interface Props { href: string; variant?: 'gold' | 'outline' | 'navy' }
+interface Props { href: string; variant?: 'gold' | 'outline' | 'navy' | 'line' }
 const { href, variant = 'gold' } = Astro.props;
 const ext = /^https?:/.test(href);
 const styles = {
   gold: 'bg-accent text-primary hover:bg-white',
   outline: 'border border-white/45 text-white hover:border-white hover:bg-white hover:text-primary',
+  line: 'border border-primary/35 text-primary hover:bg-primary hover:text-white',
   navy: 'bg-primary text-white hover:bg-secondary',
 }[variant];
 ---
