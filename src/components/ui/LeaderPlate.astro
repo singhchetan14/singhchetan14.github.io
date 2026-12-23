@@ -8,5 +8,5 @@ const tones = ['bg-primary text-white', 'bg-[#dfe6ee] text-primary', 'bg-seconda
 <div class:list={['relative aspect-[4/5] overflow-hidden', tones[tone % tones.length]]}>
   {leader.photo
     ? <img src={leader.photo} alt={`Portrait of ${leader.name}`} width="800" height="1000" loading="lazy" decoding="async" class="size-full object-cover" />
-    : <span aria-hidden="true" class:list={['absolute bottom-[0.06em] left-[0.12em] font-heading leading-none tracking-[-0.06em]', large ? 'text-[clamp(9rem,42vw,19rem)] lg:text-[clamp(12rem,19vw,17rem)]' : 'text-[9rem] sm:text-[8.5rem]']}>{initials}</span>}
+    : <span aria-hidden="true" class:list={['absolute bottom-[0.14em] left-[0.1em] font-heading font-semibold leading-[0.8] tracking-[-0.07em]', large ? 'text-[clamp(9rem,42vw,19rem)] lg:text-[clamp(10rem,16vw,15rem)]' : 'text-[8rem] md:text-[2.6rem]']}>{initials}</span>}
 </div>

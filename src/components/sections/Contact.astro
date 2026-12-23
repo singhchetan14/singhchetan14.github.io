@@ -5,17 +5,17 @@ import Button from '../ui/Button.astro';
 import { contact, site } from '../../data/site';
 const spaced = (p: string) => `${p.slice(0, 3)} ${p.slice(3, 6)} ${p.slice(6)}`;
 ---
-<section id="contact" aria-labelledby="contact-h" class="section on-dark bg-primary text-white">
+<section id="contact" aria-labelledby="contact-h" class="section bg-accent text-primary">
   <div class="wrap">
-    <h2 id="contact-h" class="motto text-white !leading-none lg:text-[9rem]">Let’s connect!</h2>
-    <p class="mt-8 max-w-[36rem] text-lg leading-relaxed text-white/85 lg:text-xl">We would love to hear from you, collaborate with you and welcome you to our Rotaract family.</p>
-    <a href={`mailto:${contact.email}`} class="mt-12 inline-block border-b-2 border-accent pb-2 font-heading text-[clamp(1.75rem,8vw,4rem)] leading-tight transition-colors hover:text-accent lg:mt-16">{contact.email}</a>
-    {contact.whatsapp && <div class="mt-8"><Button href={`https://wa.me/${contact.whatsapp}`}><MessageCircle class="size-5" aria-hidden="true" />Message on WhatsApp</Button></div>}
+    <h2 id="contact-h" class="motto !leading-none lg:text-[9rem]">Let’s connect!</h2>
+    <p class="mt-8 max-w-[36rem] text-lg leading-relaxed text-primary lg:text-xl">We would love to hear from you, collaborate with you and welcome you to our Rotaract family.</p>
+    <a href={`mailto:${contact.email}`} class="mt-12 inline-block border-b-2 border-primary pb-2 font-heading font-medium tracking-tight text-[clamp(1.75rem,8vw,4rem)] leading-tight transition-colors hover:text-secondary lg:mt-16">{contact.email}</a>
+    {contact.whatsapp && <div class="mt-8"><Button href={`https://wa.me/${contact.whatsapp}`} variant="navy"><MessageCircle class="size-5" aria-hidden="true" />Message on WhatsApp</Button></div>}
     <div class="mt-12 grid gap-9 sm:grid-cols-3 sm:items-start lg:mt-16">
-      <ul class="font-heading text-2xl">
-        {contact.phones.map((p) => <li><a class="inline-flex min-h-12 items-center transition-colors hover:text-accent" href={`tel:${contact.countryCode}${p}`} aria-label={`Call ${spaced(p)}`}>{spaced(p)}</a></li>)}
+      <ul class="text-2xl font-medium">
+        {contact.phones.map((p) => <li><a class="inline-flex min-h-12 items-center transition-colors hover:text-secondary" href={`tel:${contact.countryCode}${p}`} aria-label={`Call ${spaced(p)}`}>{spaced(p)}</a></li>)}
       </ul>
-      <p class="text-lg text-white/85 sm:pt-2.5">{site.location}</p>
+      <p class="text-lg text-primary sm:pt-2.5">{site.location}</p>
       <SocialLinks class="sm:justify-end" />
     </div>
   </div>
